@@ -1,21 +1,19 @@
 import { Module } from '@nestjs/common';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
-import { SequelizeModule } from '@nestjs/sequelize';
 import { JwtModule } from '@nestjs/jwt';
 import { DatabaseModule } from './database/database.module';
-import { User } from './users/user.model';
-import { UsersController } from './users/users.controller';
-import { AuthController } from './auth/auth.controller';
-import { AuthService } from './auth/auth.service';
-import { JwtGuard } from './auth/guard/jwt.guard';
+import { UsersModule } from './users/users.module';
+
 import { ConfigModule, ConfigService } from '@nestjs/config';
+import { AuthModule } from './auth/auth.module';
 
 @Module({
   imports: [
     ConfigModule.forRoot({ isGlobal: true }),
     DatabaseModule,
-    SequelizeModule.forFeature([User]),
+    UsersModule,
+    AuthModule,
     JwtModule.registerAsync({
       inject: [ConfigService],
       useFactory: (config: ConfigService) => ({
@@ -24,7 +22,7 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
       }),
     }),
   ],
-  controllers: [AppController, UsersController, AuthController],
-  providers: [AppService, AuthService, JwtGuard],
+  controllers: [AppController],
+  providers: [AppService],
 })
 export class AppModule {}

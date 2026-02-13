@@ -29,6 +29,8 @@
 
 ```bash
 $ npm install
+$ npm install -g sequelize-cli
+$ npx sequelize-cli db:migrate
 ```
 
 ## Compile and run the project
